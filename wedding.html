@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation ❤️</title>
+
+<link rel="stylesheet" href="wedding.css">
+</head>
+
+<body>
+
+
+<section class="hero">
+    <h1>Fahad ❤️ Sania</h1>
+    <p>We Are Getting Married</p>
+
+    <button class="btn" onclick="document.getElementById('details').scrollIntoView({behavior:'smooth'})">
+        Wedding Details
+    </button>
+</section>
+
+
+<section class="section" id="details">
+    <h2>Wedding Events</h2>
+
+   
+    <div class="cards">
+
+        <div class="card">
+            <img src="ME.webp" alt="Mehndi">
+            <h3>Mehndi</h3>
+            <p>17 April 2026</p>
+        </div>
+
+        <div class="card">
+            <img src="b.jfif" alt="Barat">
+            <h3>Barat Day</h3>
+            <p>18 April 2026</p>
+        </div>
+
+        <div class="card">
+            <img src="wa.jfif" alt="Reception">
+            <h3>Reception</h3>
+            <p>19 April 2026</p>
+        </div>
+
+    </div>
+    <h2 style="margin-top:50px;">📍 Wedding Location of Walima</h2>
+
+<div class="location-box">
+    <p><strong>Venue:</strong> Paradise Complex</p>
+    <p><strong>City:</strong> Islamabad, Pakistan</p>
+    <p><strong>Time:</strong> 7:00 PM</p>
+
+   <iframe 
+        src="https://www.google.com/maps?q=Paradise+Complex+Islamabad&output=embed"
+        width="100%" 
+        height="300" 
+        style="border:0; border-radius:10px;" 
+        allowfullscreen="" 
+        loading="lazy">
+    </iframe>
+
+    <br><br>
+
+ 
+    <a href="https://www.google.com/maps/search/?api=1&query=Paradise+Complex+Islamabad" target="_blank">
+        <button class="btn">Open Location in Google Maps</button>
+    </a>
+</div>
+
+  
+
+ 
+   <audio id="bgMusic" autoplay loop>
+    <source src="videoplayback.weba" type="audio/mpeg">
+</audio>
+
+<script>
+window.addEventListener("click", () => {
+    const music = document.getElementById("bgMusic");
+    music.muted = false;
+    music.play();
+});
+</script>
+
+   
+    <h2 style="margin-top:50px;">Countdown ❤️</h2>
+    <div id="countdown"></div>
+
+</section>
+
+<script>
+let weddingDate = new Date("April 17, 2026 00:00:00").getTime();
+
+setInterval(()=>{
+    let now = new Date().getTime();
+    let gap = weddingDate - now;
+
+    let days = Math.floor(gap/(1000*60*60*24));
+    let hours = Math.floor((gap%(1000*60*60*24))/(1000*60*60));
+    let mins = Math.floor((gap%(1000*60*60))/(1000*60));
+    let secs = Math.floor((gap%(1000*60))/1000);
+
+    document.getElementById("countdown").innerHTML =
+    days+" Days "+hours+" Hours "+mins+" Minutes "+secs+" Seconds";
+},1000);
+</script>
+
+</body>
+</html>
